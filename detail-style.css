@@ -1,0 +1,402 @@
+/* [Gaya Halaman Detail] Kumpulan style untuk halaman detail & ulasan */
+:root {
+  --white: #FFFFFF;
+  --gray-50: #F9FAFB;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --gray-700: #374151;
+  --gray-800: #1F2937;
+  --primary-color: #8B4513;
+  --primary-light: #A0522D;
+  --accent-color: #FF6B35;
+  --success-color: #10B981;
+  --error-color: #EF4444;
+  --warning-color: #F59E0B;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* [Galeri Foto] Tampilan galeri foto kafe */
+.photo-gallery {
+  margin: var(--space-xl) 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease;
+  aspect-ratio: 1 / 1;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* [Kontainer Detail] Panel utama halaman detail */
+.cafe-detail {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+}
+
+/* [Tombol Kembali] Navigasi kembali ke daftar */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--gray-100);
+  color: var(--gray-700);
+  border: none;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-weight: 500;
+  margin-bottom: var(--space-lg);
+}
+
+/* [Header Detail] Judul & rating keseluruhan */
+.detail-header { text-align: center; margin-bottom: var(--space-xl); }
+.detail-name { font-size: 2.5rem; font-weight: 800; color: var(--primary-color); margin-bottom: var(--space-sm); }
+.detail-rating { display: flex; justify-content: center; align-items: center; gap: var(--space-sm); font-size: 1.25rem; }
+
+.detail-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.info-card { background: var(--gray-50); padding: var(--space-lg); border-radius: var(--radius-lg); border: 1px solid var(--gray-200); }
+.info-title { font-weight: 700; color: var(--primary-color); margin-bottom: var(--space-sm); font-size: 1rem; }
+
+.detail-map { background: var(--gray-100); height: 300px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: var(--gray-500); margin-bottom: var(--space-xl); border: 2px dashed var(--gray-300); }
+
+.detail-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-xl); }
+.detail-photo { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+
+.favorite-btn { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); width: 100%; max-width: 300px; margin: 10px 0 var(--space-xl); padding: var(--space-md) var(--space-lg); background: linear-gradient(135deg, var(--accent-color) 0%, #FF8C42 100%); color: var(--white); border: none; border-radius: var(--radius-lg); font-size: 1.125rem; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-md); transition: all 200ms ease; }
+.favorite-btn.favorited { background: linear-gradient(135deg, var(--error-color) 0%, #F87171 100%); }
+
+.favorite-btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.05); box-shadow: var(--shadow-xl); }
+.favorite-btn.favorited:hover { filter: brightness(1.06); }
+
+/* [Animasi Favorit] Efek klik tombol favorit */
+@keyframes favPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.favorite-btn.fav-anim {
+  animation: favPop 300ms ease-in-out;
+}
+
+/* [Ulasan] Daftar dan item ulasan */
+.reviews-section { border-top: 2px solid var(--gray-200); padding-top: var(--space-xl); }
+.section-title { font-size: 1.75rem; font-weight: 700; color: var(--primary-color); margin-bottom: var(--space-lg); }
+.reviews-list { margin-bottom: var(--space-xl); }
+.review-item { background: var(--gray-50); padding: var(--space-lg); border-radius: var(--radius-lg); margin-bottom: var(--space-md); border: 1px solid var(--gray-200); }
+.review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); }
+.review-user { font-weight: 600; color: var(--gray-800); }
+.review-date { color: var(--gray-500); font-size: 0.875rem; }
+.review-rating { margin-bottom: var(--space-sm); }
+.review-comment { color: var(--gray-700); line-height: 1.6; margin-bottom: var(--space-sm); }
+.review-actions { display: flex; gap: var(--space-sm); }
+.action-btn { padding: var(--space-xs) var(--space-sm); border: 1px solid var(--gray-300); background: var(--white); color: var(--gray-600); border-radius: var(--radius-md); cursor: pointer; font-size: 0.875rem; }
+
+/* [Form Ulasan] Input rating & komentar */
+.review-form { background: var(--gray-50); padding: var(--space-xl); border-radius: var(--radius-lg); border: 1px solid var(--gray-200); }
+.form-title { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); margin-bottom: var(--space-lg); }
+.rating-input { margin-bottom: var(--space-lg); }
+.star-rating { display: flex; gap: 6px; margin-bottom: 6px; }
+.star { font-size: 1.8rem; color: #D1D5DB; cursor: pointer; transition: color .15s ease; }
+.star.active { color: #FFD700; }
+.star:hover { color: #F59E0B; }
+.review-text { width: 100%; min-height: 120px; padding: var(--space-md); border: 2px solid var(--gray-200); border-radius: var(--radius-lg); font-family: inherit; font-size: 1rem; margin-bottom: var(--space-lg); }
+.submit-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: var(--space-md) var(--space-xl); background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%); color: var(--white); border: none; border-radius: var(--radius-lg); font-size: 1rem; font-weight: 600; cursor: pointer; }
+.login-prompt { background: var(--warning-color); color: var(--white); padding: var(--space-md); border-radius: var(--radius-lg); text-align: center; font-weight: 500; margin-top: var(--space-md); display: none; }
+
+/* [Bantuan Kecil] Utilitas tampilan */
+.stars { color: #FFD700; }
+.no-results { text-align: center; color: var(--gray-500); }
+
+/* [Gabungan] Style tambahan hasil pemindahan dari detai-cafe.css */
+/* [Layout Dasar] Tipografi, navbar, dan struktur halaman */
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--gray-50); color: var(--gray-800); }
+.navbar { background: linear-gradient(135deg, #8B4513 0%, #654321 100%); box-shadow: var(--shadow-xl); }
+.nav-container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-lg); display: flex; justify-content: space-between; align-items: center; height: 70px; }
+.logo { display: flex; align-items: center; gap: var(--space-sm); font-size: 1.25rem; font-weight: 700; color: var(--white); text-decoration: none; }
+.logo i { color: #D2691E; font-size: 1.5rem; }
+.nav-links { display: flex; gap: var(--space-sm); }
+.nav-btn { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--white); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-lg); text-decoration: none; }
+main { max-width: 1200px; margin: 20px auto; padding: 0 var(--space-lg); }
+
+/* [Utilitas] Kelas pembantu */
+.hidden { display: none !important; }
+
+/* [Rating Nonaktif] Gaya ketika pengguna belum login */
+.star-rating.disabled .star { cursor: default; opacity: 0.5; pointer-events: none; }
+
+/* [Notifikasi Terpusat] Toast pesan di bawah navbar */
+.notification {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translate(-50%, -20px);
+  background: var(--white);
+  border-left: 4px solid #3B82F6; /* info default */
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-xl);
+  min-width: 280px;
+  max-width: 90vw;
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+.notification.show { transform: translate(-50%, 0); opacity: 1; }
+.notification.success { border-left-color: var(--success-color); }
+.notification.error { border-left-color: var(--error-color); }
+.notification.warning { border-left-color: var(--warning-color); }
+.notification .wrap { display: flex; align-items: center; gap: var(--space-sm); }
+.notification .icon { font-size: 1.1rem; }
+.notification.success .icon { color: var(--success-color); }
+.notification.error .icon { color: var(--error-color); }
+.notification.warning .icon { color: var(--warning-color); }
+.notification.info .icon { color: #3B82F6; }
+.notification * { pointer-events: none; }
+
+/* [Tombol Kirim] Interaksi hover/active & animasi klik */
+.submit-btn { position: relative; overflow: hidden; transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease; }
+.submit-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 22px rgba(0,0,0,0.12); filter: brightness(1.03); }
+.submit-btn:active { transform: translateY(0) scale(0.99); box-shadow: 0 6px 14px rgba(0,0,0,0.10); filter: brightness(0.98); }
+.submit-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(139,69,19,0.18), 0 10px 18px rgba(0,0,0,0.10); }
+@keyframes btnPop {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
+  50% { transform: scale(1.035); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); }
+}
+.submit-btn.btn-anim { animation: btnPop 320ms ease-in-out; }
+
+/* ======================== */
+/* [Detail Cafe Scoped CSS] */
+/* ======================== */
+.cafe-detail-section { padding: 32px 0; background: #fafafa; }
+.cafe-detail-section .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.cafe-detail-container { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.cafe-detail-image img { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.cafe-detail-info { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+.cafe-detail-header { border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 16px; }
+.cafe-detail-name { margin: 0 0 6px; font-size: 28px; line-height: 1.2; }
+.cafe-detail-rating { display: flex; align-items: center; gap: 10px; color: #6B7280; }
+.rating-stars { display: inline-flex; align-items: center; gap: 6px; color: #FFD700; font-size: 18px; }
+.rating-number { margin-left: 6px; color: #333; font-weight: 600; }
+.review-count { color: #6B7280; font-size: 14px; }
+.cafe-detail-location { margin-top: 10px; color: #4B5563; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.cafe-detail-location a { color: var(--primary-color); text-decoration: none; }
+.cafe-detail-location a:hover { text-decoration: underline; color: var(--primary-dark); }
+
+.cafe-detail-description h3,
+.cafe-detail-facilities h3,
+.cafe-detail-pricing h3,
+.cafe-detail-hours h3 { margin: 16px 0 10px; font-size: 18px; }
+.cafe-detail-description p { color: #444; line-height: 1.6; }
+
+.facilities-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.facility-item { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #eee; border-radius: 10px; background: #fcfcfc; }
+.facility-item i { color: var(--primary-color); }
+
+.price-range { display: flex; align-items: baseline; gap: 10px; }
+.price { font-weight: 700; color: var(--primary-color); }
+.price-note { color: #6B7280; font-size: 13px; }
+
+.hours-list { display: grid; gap: 8px; }
+.hours-item { display: flex; justify-content: space-between; padding: 10px 12px; background: #f8f9fa; border-radius: 8px; color: #333; }
+.hours-item .day { font-weight: 600; }
+
+.cafe-detail-actions { display: flex; gap: 12px; margin-top: 16px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 999px; text-decoration: none; cursor: pointer; font-weight: 600; border: 2px solid transparent; }
+.btn-primary { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary-color); border-color: var(--primary-color); }
+.btn-outline:hover { background: rgba(139,69,19,0.06); color: var(--primary-dark); }
+.btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+
+.reviews.container { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 24px; }
+.reviews-list, .review-form-wrap { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+.reviews-list h3, .review-form-wrap h4 { margin-top: 0; }
+.review-item { border-bottom: 1px solid #eee; padding: 12px 0; background: #faf7f2; border: 1px solid #efe6dc; border-radius: 10px; padding: 14px; }
+.review-item:last-child { border-bottom: 0; }
+.review-header { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.review-stars { color: #f1b400; }
+.review-date { color: #6B7280; font-size: 12px; background: #f3ede4; border: 1px solid #e6ddcf; padding: 4px 10px; border-radius: 999px; }
+.review-text { margin: 8px 0 0; color: #333; }
+
+.form-group { display: grid; gap: 6px; margin-bottom: 12px; }
+select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; background: #fff; font: inherit; }
+textarea { resize: vertical; }
+
+.empty-state { max-width: 900px; margin: 24px auto; text-align: center; padding: 28px; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+.empty-state h2 { margin: 0 0 8px; }
+.empty-state p { color: #555; }
+.empty-state a { color: var(--primary-color); text-decoration: none; }
+.empty-state a:hover { text-decoration: underline; color: var(--primary-dark); }
+
+@media (max-width: 992px) {
+  .cafe-detail-container { grid-template-columns: 1fr; }
+  .cafe-detail-image img { height: 320px; }
+  .reviews.container { grid-template-columns: 1fr; }
+}
+
+/* ================================ */
+/* [Modern Enhancements & Overrides] */
+/* ================================ */
+:root {
+  --surface: #ffffff;
+  --surface-2: #fbfaf9;
+  --border: #e9e4df;
+  --primary-600: #8B4513; /* coffee primary */
+  --primary-700: #654321; /* coffee dark */
+  --secondary-500: #D2691E;
+  --shadow-soft: 0 8px 24px rgba(101,67,33,0.06);
+  --shadow-hover: 0 12px 30px rgba(101,67,33,0.12);
+}
+
+/* Background with subtle gradient */
+.cafe-detail-section {
+  background: linear-gradient(180deg, #fbf8f4 0%, #f6f2ee 100%);
+}
+
+/* Refined container spacing */
+.cafe-detail-section .container { padding-top: 8px; padding-bottom: 8px; }
+.cafe-detail-container { gap: 32px; }
+
+/* Breadcrumb */
+nav.breadcrumb { max-width: 1200px; margin: 12px auto 0; padding: 0 16px; }
+nav.breadcrumb ol { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+nav.breadcrumb li { color: #6B7280; font-size: 14px; }
+nav.breadcrumb a { color: var(--primary-600); text-decoration: none; font-weight: 600; }
+nav.breadcrumb a:hover { text-decoration: underline; color: var(--primary-700); }
+nav.breadcrumb li+li:before { content: '/'; color: #9CA3AF; margin: 0 4px 0 0; }
+
+/* Card styling */
+.cafe-detail-info {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+.cafe-detail-info:hover { box-shadow: var(--shadow-hover); transition: box-shadow 220ms ease; }
+
+/* Headings & rating */
+.cafe-detail-name { letter-spacing: 0.2px; }
+.rating-stars { color: #ffb400; text-shadow: 0 2px 8px rgba(255,180,0,0.25); }
+.review-count { color: #6b7280; }
+
+/* Location pill */
+.cafe-detail-location { padding: 8px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
+.cafe-detail-location i { color: var(--secondary-500); }
+
+/* Description */
+.cafe-detail-description p { font-size: 15px; color: #374151; }
+
+/* Facilities as chips */
+.facilities-grid { gap: 12px; }
+.facility-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  border-radius: 999px;
+  padding: 10px 14px;
+}
+.facility-item i {
+  background: #f6eadd; /* warm tint */
+  color: var(--primary-600);
+  width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+}
+.facility-item span { font-weight: 600; color: #1f2937; }
+
+/* Pricing */
+.price-range { gap: 12px; }
+.price { font-size: 18px; color: #111827; }
+.price-note { background: #fff6e9; color: #8B5A2B; padding: 4px 8px; border-radius: 999px; border: 1px solid #fdebd2; }
+
+/* Hours */
+.hours-item { background: #ffffff; border: 1px solid var(--border); box-shadow: var(--shadow-soft); }
+
+/* Buttons */
+.btn { box-shadow: var(--shadow-soft); transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease; }
+.btn-primary { background: var(--primary-600); border-color: var(--primary-600); }
+.btn-primary:hover { background: var(--primary-700); transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.btn-outline { border-color: var(--primary-600); }
+.btn-outline:hover { color: var(--primary-700); transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.btn i { font-size: 15px; }
+
+/* Share button feedback */
+#btn-share { position: relative; }
+
+/* Reviews */
+.reviews.container { gap: 28px; }
+.reviews-list, .review-form-wrap { border: 1px solid var(--border); }
+.review-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-soft); }
+.review-header { gap: 14px; }
+.review-text { color: #374151; }
+
+/* Form */
+.form-group label { font-weight: 600; color: #1f2937; font-size: 0.95rem; }
+select, textarea { border: 1px solid var(--border); background: #fff; }
+select:focus, textarea:focus { outline: none; border-color: var(--primary-600); box-shadow: 0 0 0 3px rgba(13,110,253,0.15); }
+
+/* Empty state */
+.empty-state { border: 1px solid var(--border); }
+.empty-state h2 { font-weight: 800; letter-spacing: .2px; }
+
+/* Responsive fine-tuning */
+@media (max-width: 768px) {
+  .cafe-detail-image img { height: 260px; }
+  .cafe-detail-name { font-size: 24px; }
+  .price { font-size: 16px; }
+}
+
+/* ===================================== */
+/* [Final Overrides] Stronger Specificity */
+/* ===================================== */
+main.cafe-detail-section { background: linear-gradient(180deg, #fbf8f4 0%, #f6f2ee 100%); }
+main.cafe-detail-section .container { padding-top: 8px; padding-bottom: 8px; }
+main.cafe-detail-section .cafe-detail-container { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: start; }
+main.cafe-detail-section .cafe-detail-image img { width: 100%; height: 420px; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+main.cafe-detail-section .cafe-detail-info { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+main.cafe-detail-section .cafe-detail-header { border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 16px; }
+main.cafe-detail-section .cafe-detail-name { margin: 0 0 6px; font-size: 28px; line-height: 1.2; letter-spacing: 0.2px; }
+main.cafe-detail-section .cafe-detail-rating .rating-stars { color: #ffb400; text-shadow: 0 2px 8px rgba(255,180,0,0.25); }
+main.cafe-detail-section .cafe-detail-location { padding: 8px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; gap: 8px; }
+main.cafe-detail-section .facility-item { border-radius: 999px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-soft); }
+main.cafe-detail-section .cafe-detail-actions .btn { box-shadow: var(--shadow-soft); }
+main.cafe-detail-section .cafe-detail-actions .btn-primary { background: var(--primary-600); border-color: var(--primary-600); }
+main.cafe-detail-section .cafe-detail-actions .btn-outline { border-color: var(--primary-600); color: var(--primary-600); }
